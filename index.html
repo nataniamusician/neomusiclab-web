@@ -77,8 +77,28 @@
     background:var(--bg);color:var(--ink);line-height:1.5;
     display:flex;flex-direction:column;min-height:100vh;
   }
-  header{display:flex;justify-content:space-between;align-items:center;padding:24px 32px}
-  .brand{font-weight:600;letter-spacing:-.01em}
+  html{scroll-padding-top:84px}
+  .site{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  .hd{position:relative;display:flex;align-items:center;gap:28px;max-width:1180px;margin:0 auto;padding:0 24px;min-height:68px}
+  .brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .nav{display:flex;gap:24px;flex:1}
+  .nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+  .nav a:hover{border-bottom-color:var(--accent)}
+  .nav a:focus-visible,.pill:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .hd-r{display:flex;align-items:center;gap:12px;margin-left:auto}
+  .pill{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
+  .pill:hover{background:var(--accent-hover)}
+  .menu-btn{display:none;width:44px;height:44px;margin-left:-10px;border:0;background:none;color:var(--ink);cursor:pointer;place-items:center}
+  @media (max-width:860px){
+    .hd{gap:8px;padding:0 16px;min-height:60px}
+    .menu-btn{display:grid}
+    .brand{position:absolute;left:50%;transform:translateX(-50%);font-size:15px}
+    .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px;box-shadow:0 12px 24px rgba(0,0,0,.06)}
+    .nav.open{display:flex}
+    .nav a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:16px}
+    .nav a:hover{border-bottom-color:var(--line);color:var(--accent)}
+    .hd-r .pill{display:none}
+  }
   .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
   .lang button{
     font:inherit;font-size:13px;letter-spacing:.04em;padding:7px 16px;border:0;background:transparent;
@@ -128,6 +148,20 @@
   a.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .sheet .also{font-size:14px;color:var(--muted)}
   .sheet .also a{color:var(--accent);text-underline-offset:2px}
+  .promo-tab{position:fixed;right:20px;bottom:20px;z-index:30;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:15px;padding:12px 20px;box-shadow:0 8px 24px rgba(67,56,202,.35);cursor:pointer}
+  .promo-tab:hover{background:var(--accent-hover)}
+  .promo-tab:focus-visible,.promo-x:focus-visible,.promo-no:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .promo-card{position:fixed;right:20px;bottom:20px;z-index:31;width:min(360px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 48px rgba(29,29,31,.18);overflow:hidden}
+  .promo-top{background:var(--accent);color:#fff;padding:22px 24px 20px}
+  .promo-k{font-size:13px;font-weight:600;opacity:.85}
+  .promo-h{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+  .promo-body{padding:18px 24px 22px;display:grid;gap:14px}
+  .promo-body p{font-size:15px;color:var(--muted)}
+  .promo-body a.btn{justify-self:stretch;text-align:center}
+  .promo-no{justify-self:center;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}
+  .promo-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+  @media (max-width:560px){.promo-tab{right:16px;bottom:16px}.promo-card{right:16px;bottom:16px}}
+  @media (prefers-reduced-motion:no-preference){.promo-card{animation:rise .35s ease both}}
   footer{padding:20px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
   @media (prefers-reduced-motion:no-preference){
     main>*{animation:rise .7s ease both}
@@ -140,15 +174,26 @@
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">NeoMusicLab</div>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="id" aria-pressed="true">ID</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+<header class="site">
+  <div class="hd">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="/">NeoMusicLab</a>
+    <nav class="nav" id="nav" aria-label="Menu utama">
+      <a href="/#top" data-id="Kursus Teori ABRSM" data-en="ABRSM Theory Course">Kursus Teori ABRSM</a>
+      <a href="/jasa/" data-id="Jasa Aransemen" data-en="Arrangement Service">Jasa Aransemen</a>
+      <a href="/#sheet-h" data-id="Sheet Music" data-en="Sheet Music">Sheet Music</a>
+    </nav>
+    <div class="hd-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="id" aria-pressed="true">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="pill" href="#waitlist" data-id="Daftar waitlist" data-en="Join the waitlist">Daftar waitlist</a>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="top">
   <div class="eyebrow" data-id="Segera hadir · 2027" data-en="Coming 2027">Segera hadir · 2027</div>
   <h1 data-id="Lulus teori musik ABRSM Grade 1–5, belajar dari mana saja." data-en="Pass ABRSM music theory, Grades 1–5, learning from anywhere.">Lulus teori musik ABRSM Grade 1–5, belajar dari mana saja.</h1>
   <p class="lead" data-id="Kursus online berupa video pelajaran singkat dan latihan soal, disusun mengikuti silabus ABRSM. Tersedia penuh dalam Bahasa Indonesia dan Bahasa Inggris." data-en="An online course of short video lessons and practice exercises, built around the ABRSM syllabus. Fully available in English and Indonesian.">Kursus online berupa video pelajaran singkat dan latihan soal, disusun mengikuti silabus ABRSM. Tersedia penuh dalam Bahasa Indonesia dan Bahasa Inggris.</p>
@@ -203,19 +248,35 @@
 
   <section class="sheet" aria-labelledby="sheet-h">
     <div class="eyebrow" data-id="Tersedia sekarang" data-en="Available now">Tersedia sekarang</div>
-    <h2 id="sheet-h" data-id="Sheet music karya Natania Sanjaya" data-en="Sheet music arranged by Natania Sanjaya">Sheet music karya Natania Sanjaya</h2>
-    <p class="desc" data-id="Aransemen piano dan lainnya, siap diunduh dan dimainkan." data-en="Piano arrangements and more, ready to download and play.">Aransemen piano dan lainnya, siap diunduh dan dimainkan.</p>
-    <a class="btn" href="https://musescore.com/sheetmusic?text=Natania%20Sanjaya" target="_blank" rel="noopener" data-id="Lihat di MuseScore →" data-en="Browse on MuseScore →">Lihat di MuseScore →</a>
+    <h2 id="sheet-h" data-id="Susah cari partitur yang enak dimainkan?" data-en="Struggling to find sheet music that's fun to play?">Susah cari partitur yang enak dimainkan?</h2>
+    <p class="desc" data-id="Partitur gratisan di internet sering terlalu sulit, terlalu disederhanakan, atau bunyinya beda dari lagu aslinya. Aransemen Natania Sanjaya ditulis rapi dan nyaman di tangan, jadi kamu bisa langsung fokus memainkan lagunya." data-en="Free sheet music online is often too hard, oversimplified, or doesn't sound like the original song. Natania Sanjaya's arrangements are neatly written and comfortable to play, so you can focus on the music.">Partitur gratisan di internet sering terlalu sulit, terlalu disederhanakan, atau bunyinya beda dari lagu aslinya. Aransemen Natania Sanjaya ditulis rapi dan nyaman di tangan, jadi kamu bisa langsung fokus memainkan lagunya.</p>
+    <a class="btn" href="https://musescore.com/sheetmusic?text=Natania%20Sanjaya" target="_blank" rel="noopener" data-id="Lihat koleksi partitur →" data-en="Browse the collection →">Lihat koleksi partitur →</a>
     <p class="also"><span data-id="Juga tersedia di" data-en="Also available on">Juga tersedia di</span> <a href="https://www.sheetmusicdirect.com/Search.aspx?query=Natania+Sanjaya&amp;u=1" target="_blank" rel="noopener">Sheet Music Direct</a> <span data-id="dan" data-en="and">dan</span> <a href="https://www.sheetmusicplus.com/en/explore?q=Natania%20Sanjaya" target="_blank" rel="noopener">Sheet Music Plus</a>. <span data-id="Harga dan promo bisa berbeda di tiap toko." data-en="Prices and promotions may differ between stores.">Harga dan promo bisa berbeda di tiap toko.</span></p>
   </section>
 
   <section class="sheet" aria-labelledby="jasa-h">
-    <div class="eyebrow" data-id="Terima pesanan" data-en="Taking orders">Terima pesanan</div>
+    <div class="eyebrow" data-id="Buka untuk proyek baru" data-en="Open for new projects">Buka untuk proyek baru</div>
     <h2 id="jasa-h" data-id="Jasa Aransemen &amp; Produksi Musik" data-en="Arrangement &amp; Music Production Service">Jasa Aransemen &amp; Produksi Musik</h2>
-    <p class="desc" data-id="Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dikerjakan sesuai pesanan, bukan kursus." data-en="Arrangements, backing tracks and song production made to fit your ensemble and occasion. Made to order, not a course.">Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dikerjakan sesuai pesanan, bukan kursus.</p>
+    <p class="desc" data-id="Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dibuat khusus untukmu, bukan kursus." data-en="Arrangements, backing tracks and song production made to fit your ensemble and occasion. Made just for you, not a course.">Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dibuat khusus untukmu, bukan kursus.</p>
     <a class="btn" href="/jasa/" data-id="Lihat layanan →" data-en="See the service →">Lihat layanan →</a>
   </section>
 </main>
+
+<aside class="promo" id="promo" hidden>
+  <div class="promo-card" id="promo-card" role="dialog" aria-labelledby="promo-h" hidden>
+    <div class="promo-top">
+      <button class="promo-x" type="button" id="promo-x" aria-label="Tutup">×</button>
+      <p class="promo-k" data-id="Khusus pendaftar waitlist" data-en="For waitlist members only">Khusus pendaftar waitlist</p>
+      <p class="promo-h" id="promo-h" data-id="Diskon 20% saat kursus dibuka" data-en="20% off when the course opens">Diskon 20% saat kursus dibuka</p>
+    </div>
+    <div class="promo-body">
+      <p data-id="Daftar waitlist sekarang, dan dapatkan harga early-bird selama 2 minggu pertama setelah kursus teori ABRSM diluncurkan." data-en="Join the waitlist now to get early-bird pricing for the first 2 weeks after the ABRSM theory course launches.">Daftar waitlist sekarang, dan dapatkan harga early-bird selama 2 minggu pertama setelah kursus teori ABRSM diluncurkan.</p>
+      <a class="btn" href="#waitlist" id="promo-go" data-id="Amankan diskonnya" data-en="Claim the discount">Amankan diskonnya</a>
+      <button class="promo-no" type="button" id="promo-no" data-id="Nanti saja" data-en="Maybe later">Nanti saja</button>
+    </div>
+  </div>
+  <button class="promo-tab" type="button" id="promo-tab" aria-expanded="false" aria-controls="promo-card" data-id="Diskon 20% untuk pendaftar awal" data-en="20% off for early sign-ups">Diskon 20% untuk pendaftar awal</button>
+</aside>
 
 <footer>© <span id="y"></span> NeoMusicLab</footer>
 
@@ -272,6 +333,36 @@ var WAITLIST = {
   else if(saved==='en'||saved==='id'){setLang(saved)}
   else if((navigator.language||'').toLowerCase().indexOf('id')!==0){setLang('en')}
 
+  // Mobile menu
+  var menuBtn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  menuBtn.addEventListener('click',function(){var o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(o))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
+
+  // Early-bird pop-up: a tab in the bottom-right corner; the card opens by itself once per visitor.
+  var promo=document.getElementById('promo'),card=document.getElementById('promo-card'),tab=document.getElementById('promo-tab');
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function openCard(){card.hidden=false;tab.hidden=true;tab.setAttribute('aria-expanded','true');ls('nml-promo-seen','1')}
+  function closeCard(){card.hidden=true;tab.hidden=false;tab.setAttribute('aria-expanded','false')}
+  function hidePromo(){promo.hidden=true}
+  var formEl=document.getElementById('waitlist'),busy=false;
+  // Stay out of the way while the visitor is filling in the waitlist form.
+  formEl.addEventListener('focusin',function(){busy=true;if(card.hidden)promo.hidden=true});
+  var promoReady=false;
+  function startPromo(){if(promoReady||busy||ls('nml-joined'))return;promoReady=true;promo.hidden=false;if(!ls('nml-promo-seen'))openCard()}
+  if(!ls('nml-joined')){
+    setTimeout(startPromo,8000);
+    window.addEventListener('scroll',function onS(){if(window.scrollY>500){window.removeEventListener('scroll',onS);startPromo()}},{passive:true});
+  }
+  tab.addEventListener('click',openCard);
+  document.getElementById('promo-x').addEventListener('click',closeCard);
+  document.getElementById('promo-no').addEventListener('click',closeCard);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!card.hidden)closeCard()});
+  document.getElementById('promo-go').addEventListener('click',function(e){
+    e.preventDefault();hidePromo();
+    formEl.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){formEl.querySelector('input[name=name]').focus({preventScroll:true})},500);
+  });
+
   var form=document.getElementById('waitlist');
   var status=document.getElementById('status');
   var submit=form.querySelector('button.submit');
@@ -294,7 +385,7 @@ var WAITLIST = {
     if(WAITLIST.fields.interests&&picked.length){data.append(WAITLIST.fields.interests,picked.join(', '))}
     submit.disabled=true;status.className='status';status.textContent=msgs[current].sending;
     fetch(WAITLIST.formAction,{method:'POST',mode:'no-cors',body:data})
-      .then(function(){show('ok','ok');form.reset()})
+      .then(function(){show('ok','ok');form.reset();try{localStorage.setItem('nml-joined','1')}catch(e){}hidePromo()})
       .catch(function(){show('err','err')})
       .finally(function(){submit.disabled=false});
   });

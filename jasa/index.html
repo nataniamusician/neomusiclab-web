@@ -25,13 +25,31 @@ img{max-width:100%}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
-.brand{font-weight:600;letter-spacing:-.01em}
-nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
-nav .links a{text-decoration:none}
-nav .links a:hover{color:var(--ink)}
-.brand{text-decoration:none}
-nav .links a[aria-current]{color:var(--ink);font-weight:600}
+html{scroll-padding-top:84px}
+.site{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hd{position:relative;display:flex;align-items:center;gap:28px;max-width:1180px;margin:0 auto;padding:0 24px;min-height:68px}
+.brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:24px;flex:1}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--accent)}
+.nav a:focus-visible,.pill:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.hd-r{display:flex;align-items:center;gap:12px;margin-left:auto}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
+.pill:hover{background:var(--accent-hover)}
+.pill.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.pill.ghost:hover{background:var(--ink);color:#fff}
+.menu-btn{display:none;width:44px;height:44px;margin-left:-10px;border:0;background:none;color:var(--ink);cursor:pointer;place-items:center}
+@media (max-width:860px){
+.hd{gap:8px;padding:0 16px;min-height:60px}
+.menu-btn{display:grid}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-size:15px}
+.nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px;box-shadow:0 12px 24px rgba(0,0,0,.06)}
+.nav.open{display:flex}
+.nav a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--line);color:var(--accent)}
+.hd-r .pill.ghost{display:none}
+.hd-r .pill{min-height:36px;padding:0 14px;font-size:13px}
+}
 h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:0;text-wrap:balance;max-width:20ch}
 h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 8px;text-wrap:balance}
 .lead{font-size:19px;color:var(--muted);max-width:52ch;margin:18px 0 0}
@@ -117,10 +135,21 @@ footer{padding:20px;text-align:center;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
-<nav>
-  <a class="brand" href="/">NeoMusicLab</a>
-  <div class="links"><a href="/">Kursus Teori</a><a href="/jasa/" aria-current="page">Jasa Aransemen</a><a href="/#sheet-h">Sheet Music</a></div>
-</nav>
+<header class="site">
+  <div class="hd">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="/">NeoMusicLab</a>
+    <nav class="nav" id="nav" aria-label="Menu utama">
+      <a href="/">Kursus Teori ABRSM</a>
+      <a href="/jasa/" aria-current="page">Jasa Aransemen</a>
+      <a href="/#sheet-h">Sheet Music</a>
+    </nav>
+    <div class="hd-r">
+      <a class="pill ghost" href="https://wa.me/6285711157515?text=Halo%20NeoMusicLab%2C%20saya%20ingin%20bertanya%20tentang%20jasa%20aransemen%20%26%20produksi%20musik." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="pill js-brief" href="#" target="_blank" rel="noopener">Isi brief</a>
+    </div>
+  </div>
+</header>
 
 <header class="band">
   <div class="wrap hero">
@@ -268,6 +297,8 @@ footer{padding:20px;text-align:center;font-size:13px;color:var(--muted)}
      If BRIEF_URL is emptied, the "Isi brief" buttons fall back to WhatsApp with the brief questions prefilled. */
   const BRIEF_URL="https://docs.google.com/forms/d/e/1FAIpQLSdU-aqXcWY1Gfi47jCYBvctBU_cuyRDjt1seeslbfe1HvGRTw/viewform";
   const WA_BRIEF="https://wa.me/6285711157515?text="+encodeURIComponent("Halo NeoMusicLab, saya ingin minta penawaran jasa aransemen & produksi musik.\n\nLayanan (aransemen / backing track / produksi lagu):\nJudul lagu + link referensi:\nFormasi (misalnya piano solo, duet, band, dll.):\nKeperluan (lomba, ujian, acara, rilis):\nDeadline:\nNama:\nEmail:");
+  const mb=document.querySelector('.menu-btn'),nv=document.getElementById('nav');
+  mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))});
   document.querySelectorAll('.js-brief').forEach(a=>{a.href=BRIEF_URL||WA_BRIEF});
 }
 </script>
