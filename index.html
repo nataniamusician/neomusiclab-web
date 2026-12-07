@@ -7,7 +7,7 @@
 <meta name="description" content="Kursus online teori musik ABRSM Grade 1–5 dalam Bahasa Indonesia dan Inggris. Daftar waitlist sekarang. / Online ABRSM music theory course, Grades 1–5. Join the waitlist.">
 <style>
   :root{
-    --bg:#fbfaf8; --ink:#1d1d1f; --muted:#6e6e73; --line:#e6e3dd; --accent:#2f5d50; --card:#fff;
+    --bg:#fbfaf8; --ink:#1d1d1f; --muted:#6e6e73; --line:#e6e3dd; --accent:#4338ca; --accent-hover:#3730a3; --card:#fff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
@@ -45,12 +45,20 @@
     font:inherit;font-weight:600;font-size:16px;padding:13px 18px;border:0;border-radius:10px;
     background:var(--accent);color:#fff;cursor:pointer;
   }
+  button.submit{transition:background-color .15s ease}
+  button.submit:hover:not(:disabled){background:var(--accent-hover)}
+  button.submit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   button.submit:disabled{opacity:.6;cursor:default}
   .note{font-size:13px;color:var(--muted)}
   .status{font-size:15px;font-weight:500}
   .status.ok{color:var(--accent)}
   .status.err{color:#b3261e}
   .hp{position:absolute;left:-9999px}
+  fieldset.interests{border:0;display:grid;gap:8px}
+  fieldset.interests legend{font-size:14px;font-weight:500;margin-bottom:6px}
+  fieldset.interests .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+  fieldset.interests input{width:auto;margin-top:4px;accent-color:var(--accent)}
+  fieldset.interests small{display:block;color:var(--muted);font-size:13px}
   footer{padding:20px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
   @media (prefers-reduced-motion:no-preference){
     main>*{animation:rise .7s ease both}
@@ -113,6 +121,12 @@
         </select>
       </label>
     </div>
+    <fieldset class="interests">
+      <legend data-id="Tertarik juga dengan (opsional)" data-en="Also interested in (optional)">Tertarik juga dengan (opsional)</legend>
+      <label class="opt"><input type="checkbox" name="interest" value="Pop Piano course"><span><span data-id="Kursus Pop Piano" data-en="Pop Piano course">Kursus Pop Piano</span></span></label>
+      <label class="opt"><input type="checkbox" name="interest" value="Custom music production"><span><span data-id="Jasa produksi musik sesuai pesanan" data-en="Custom music production service">Jasa produksi musik sesuai pesanan</span><small data-id="Aransemen atau produksi lagu yang dikerjakan langsung oleh Natania Sanjaya untuk Anda (bukan kursus)." data-en="Arrangement or song production done by Natania Sanjaya for you (not a course).">Aransemen atau produksi lagu yang dikerjakan langsung oleh Natania Sanjaya untuk Anda (bukan kursus).</small></span></label>
+      <label class="opt"><input type="checkbox" name="interest" value="Sheet music"><span><span data-id="Partitur (sheet music) karya Natania Sanjaya" data-en="Sheet music arranged by Natania Sanjaya">Partitur (sheet music) karya Natania Sanjaya</span></span></label>
+    </fieldset>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="submit" type="submit" data-id="Daftar" data-en="Join">Daftar</button>
     <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -124,14 +138,15 @@
 <script>
 /*
   WAITLIST SETUP (Google Form, free):
-  1. Create a Google Form with 5 short-answer questions: Name, Email, Role, Grade, Language.
+  1. Create a Google Form with 6 short-answer questions: Name, Email, Role, Grade, Language, Interests.
   2. Open the form > ⋮ > "Get pre-filled link", fill each field, copy the link.
      Each field shows up as entry.123456789=... in that link.
   3. Put the form's ID and the entry numbers below. Responses land in the form's Google Sheet.
 */
 var WAITLIST = {
   formAction: "https://docs.google.com/forms/d/e/1FAIpQLSftwk0cDO-AVBybmcxnfCJrZw1eSKL7Z8SOieYhQaurvHPwwQ/formResponse",
-  fields: { name: "entry.1006711506", email: "entry.1199041414", role: "entry.461710179", grade: "entry.394316755", lang: "entry.231957756" }
+  fields: { name: "entry.1006711506", email: "entry.1199041414", role: "entry.461710179", grade: "entry.394316755", lang: "entry.231957756",
+    interests: "entry.1159175087" }
 };
 
 (function(){
@@ -172,6 +187,8 @@ var WAITLIST = {
     data.append(WAITLIST.fields.role,form.role.value);
     data.append(WAITLIST.fields.grade,form.grade.value);
     data.append(WAITLIST.fields.lang,current);
+    var picked=[].map.call(form.querySelectorAll('input[name=interest]:checked'),function(c){return c.value});
+    if(WAITLIST.fields.interests&&picked.length){data.append(WAITLIST.fields.interests,picked.join(', '))}
     submit.disabled=true;status.className='status';status.textContent=msgs[current].sending;
     fetch(WAITLIST.formAction,{method:'POST',mode:'no-cors',body:data})
       .then(function(){show('ok','ok');form.reset()})
