@@ -17,5 +17,15 @@
   <url>
     <loc>https://neomusiclab.com/jasa/</loc>
     <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://neomusiclab.com/jasa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neomusiclab.com/jasa/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neomusiclab.com/jasa/"/>
+  </url>
+  <url>
+    <loc>https://neomusiclab.com/jasa/?lang=en</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://neomusiclab.com/jasa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neomusiclab.com/jasa/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neomusiclab.com/jasa/"/>
   </url>
 </urlset>
