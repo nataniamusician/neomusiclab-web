@@ -103,6 +103,7 @@ h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;font-w
 .logo{display:grid;place-items:center;height:72px}
 .logo img{max-height:64px;max-width:150px;width:auto;object-fit:contain}
 .logo.wide img{max-height:44px;max-width:170px}
+.logo.big{height:88px}.logo.big img{max-height:88px;max-width:96px}
 @media(prefers-reduced-motion:reduce){.logo img{transition:none}}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;margin-top:20px}
@@ -126,7 +127,7 @@ footer{padding:20px;text-align:center;font-size:13px;color:var(--muted)}
 .step{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;padding-bottom:28px}
 .step:last-child{padding-bottom:0}
 .step .num{grid-row:1/span 4}
-.logos{gap:28px 32px}.logo{height:56px}.logo img{max-height:50px;max-width:110px}.logo.wide img{max-height:34px;max-width:130px}
+.logos{gap:28px 32px}.logo{height:56px}.logo img{max-height:50px;max-width:110px}.logo.wide img{max-height:34px;max-width:130px}.logo.big{height:66px}.logo.big img{max-height:66px;max-width:72px}
 .who{margin-top:4px;justify-self:start}
 .svc{grid-template-columns:1fr}
 .sit{grid-template-columns:1fr}
@@ -290,8 +291,9 @@ footer{padding:20px;text-align:center;font-size:13px;color:var(--muted)}
 <script>
 {
   const L=[["badak-lng","Badak LNG"],["ukwms","Universitas Katolik Widya Mandala Surabaya"],["xin-zhong-school","Xin Zhong School"],["rs-premier-surabaya","RS Premier Surabaya"],["gka-gloria-galaxy","GKA Gloria Galaxy"],["zangrandi","Zangrandi Ice Cream"],["gloria-christian-school","Gloria Christian School"],["rkz-surabaya","RS Katolik St. Vincentius a Paulo Surabaya"],["amadeus-enterprise","Amadeus Enterprise"],["paroki-kristus-raja","Paroki Kristus Raja Surabaya"],["kb-tk-khairunnas","Daycare KB TK Khairunnas"],["toko-makmur","Toko Makmur"],["paroki-mbk-probolinggo","Paroki Maria Bunda Karmel Probolinggo"]];
+  const B=new Set(['kb-tk-khairunnas']);
   const W=new Set(['xin-zhong-school','gloria-christian-school','rs-premier-surabaya','amadeus-enterprise']);
-  document.getElementById('logos').innerHTML=L.map(([f,n])=>`<div class="logo${W.has(f)?' wide':''}"><img src="/jasa/logos/${f}.webp" alt="${n}" title="${n}" loading="lazy"></div>`).join('');
+  document.getElementById('logos').innerHTML=L.map(([f,n])=>`<div class="logo${W.has(f)?' wide':''}${B.has(f)?' big':''}"><img src="/jasa/logos/${f}.webp" alt="${n}" title="${n}" loading="lazy"></div>`).join('');
   document.getElementById('y').textContent=new Date().getFullYear();
   /* BRIEF FORM: Google Form "NeoMusicLab - Brief Pesanan Jasa" in Nat's account.
      If BRIEF_URL is emptied, the "Isi brief" buttons fall back to WhatsApp with the brief questions prefilled. */
