@@ -3,8 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeoMusicLab</title>
-<meta name="description" content="Kursus online teori musik ABRSM Grade 1–5 dalam Bahasa Indonesia dan Inggris. Daftar waitlist sekarang. / Online ABRSM music theory course, Grades 1–5. Join the waitlist.">
+<title>Kursus Online Teori Musik ABRSM Grade 1–5 | NeoMusicLab</title>
+<meta name="description" content="Kursus online teori musik ABRSM Grade 1–5 oleh Natania Sanjaya: video pelajaran singkat dan latihan soal dalam Bahasa Indonesia dan Inggris. Daftar waitlist sekarang.">
+<meta name="author" content="Natania Sanjaya">
+<meta name="theme-color" content="#4338ca">
+<link rel="canonical" href="https://neomusiclab.com/">
+<link rel="alternate" hreflang="id" href="https://neomusiclab.com/">
+<link rel="alternate" hreflang="en" href="https://neomusiclab.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://neomusiclab.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NeoMusicLab">
+<meta property="og:url" content="https://neomusiclab.com/">
+<meta property="og:title" content="Kursus Online Teori Musik ABRSM Grade 1–5 | NeoMusicLab">
+<meta property="og:description" content="Video pelajaran singkat dan latihan soal teori musik ABRSM, dalam Bahasa Indonesia dan Inggris. Segera hadir 2027.">
+<meta property="og:image" content="https://neomusiclab.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NeoMusicLab: kursus online teori musik ABRSM Grade 1–5">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://neomusiclab.com/#org",
+      "name": "NeoMusicLab",
+      "url": "https://neomusiclab.com/",
+      "logo": "https://neomusiclab.com/apple-touch-icon.png",
+      "founder": { "@id": "https://neomusiclab.com/#natania" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://neomusiclab.com/#natania",
+      "name": "Natania Sanjaya",
+      "jobTitle": "Music teacher and arranger",
+      "worksFor": { "@id": "https://neomusiclab.com/#org" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://neomusiclab.com/#website",
+      "url": "https://neomusiclab.com/",
+      "name": "NeoMusicLab",
+      "inLanguage": ["id", "en"],
+      "publisher": { "@id": "https://neomusiclab.com/#org" }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://neomusiclab.com/#abrsm-theory",
+      "name": "Kursus Online Teori Musik ABRSM Grade 1–5",
+      "alternateName": "Online ABRSM Music Theory Course, Grades 1–5",
+      "description": "Kursus online berupa video pelajaran singkat dan latihan soal, disusun mengikuti silabus ABRSM Music Theory Grade 1–5. Tersedia dalam Bahasa Indonesia dan Bahasa Inggris.",
+      "inLanguage": ["id", "en"],
+      "educationalLevel": "ABRSM Music Theory Grades 1–5",
+      "provider": { "@id": "https://neomusiclab.com/#org" },
+      "instructor": { "@id": "https://neomusiclab.com/#natania" }
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#fbfaf8; --ink:#1d1d1f; --muted:#6e6e73; --line:#e6e3dd; --accent:#4338ca; --accent-hover:#3730a3; --card:#fff;
@@ -169,6 +230,12 @@ var WAITLIST = {
   var y=document.getElementById('y');y.textContent=new Date().getFullYear();
   var btns=document.querySelectorAll('.lang button');
   var current='id';
+  var meta={
+    id:{title:"Kursus Online Teori Musik ABRSM Grade 1–5 | NeoMusicLab",desc:"Kursus online teori musik ABRSM Grade 1–5 oleh Natania Sanjaya: video pelajaran singkat dan latihan soal dalam Bahasa Indonesia dan Inggris. Daftar waitlist sekarang."},
+    en:{title:"Online ABRSM Music Theory Course, Grades 1–5 | NeoMusicLab",desc:"Online ABRSM music theory course for Grades 1–5 by Natania Sanjaya: short video lessons and practice exercises, in English and Indonesian. Join the waitlist."}
+  };
+  var descEl=document.querySelector('meta[name=description]');
+  var canonEl=document.querySelector('link[rel=canonical]');
   var msgs={
     id:{ok:"Terima kasih! Kamu sudah masuk waitlist.",invalid:"Lengkapi semua kolom dengan email yang valid.",err:"Maaf, pendaftaran belum bisa dikirim. Coba lagi nanti.",sending:"Mengirim…"},
     en:{ok:"Thank you! You're on the waitlist.",invalid:"Please fill in every field with a valid email.",err:"Sorry, we couldn't send that. Please try again later.",sending:"Sending…"}
@@ -178,11 +245,24 @@ var WAITLIST = {
     document.documentElement.lang=l;
     document.querySelectorAll('[data-id]').forEach(function(el){el.textContent=el.getAttribute('data-'+l)});
     btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+    document.title=meta[l].title;
+    descEl.setAttribute('content',meta[l].desc);
+    canonEl.setAttribute('href',l==='en'?'https://neomusiclab.com/?lang=en':'https://neomusiclab.com/');
     try{localStorage.setItem('nml-lang',l)}catch(e){}
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    setLang(b.dataset.lang);
+    // Keep the address shareable: /?lang=en for English, / for Indonesian.
+    try{history.replaceState(null,'',b.dataset.lang==='en'?'?lang=en':location.pathname)}catch(e){}
+  })});
+  // Language: ?lang= in the URL wins, then the visitor's last choice, then the browser language.
+  // Search engine crawlers get the URL's language only, so / is indexed in Indonesian and /?lang=en in English.
+  var param=(location.search.match(/[?&]lang=(id|en)\b/)||[])[1];
+  var isBot=/bot|crawl|spider|slurp|facebookexternalhit|embedly|preview/i.test(navigator.userAgent);
   var saved=null;try{saved=localStorage.getItem('nml-lang')}catch(e){}
-  if(saved==='en'||saved==='id'){setLang(saved)}
+  if(param){setLang(param)}
+  else if(isBot){/* keep Indonesian default */}
+  else if(saved==='en'||saved==='id'){setLang(saved)}
   else if((navigator.language||'').toLowerCase().indexOf('id')!==0){setLang('en')}
 
   var form=document.getElementById('waitlist');
