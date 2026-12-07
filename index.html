@@ -7,7 +7,7 @@
 <meta name="description" content="Kursus online teori musik ABRSM Grade 1–5 dalam Bahasa Indonesia dan Inggris. Daftar waitlist sekarang. / Online ABRSM music theory course, Grades 1–5. Join the waitlist.">
 <style>
   :root{
-    --bg:#fbfaf8; --ink:#1d1d1f; --muted:#6e6e73; --line:#e6e3dd; --accent:#2f5d50; --card:#fff;
+    --bg:#fbfaf8; --ink:#1d1d1f; --muted:#6e6e73; --line:#e6e3dd; --accent:#4338ca; --accent-hover:#3730a3; --card:#fff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
@@ -45,6 +45,9 @@
     font:inherit;font-weight:600;font-size:16px;padding:13px 18px;border:0;border-radius:10px;
     background:var(--accent);color:#fff;cursor:pointer;
   }
+  button.submit{transition:background-color .15s ease}
+  button.submit:hover:not(:disabled){background:var(--accent-hover)}
+  button.submit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   button.submit:disabled{opacity:.6;cursor:default}
   .note{font-size:13px;color:var(--muted)}
   .status{font-size:15px;font-weight:500}
