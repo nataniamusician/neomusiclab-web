@@ -264,9 +264,9 @@ footer{padding:20px;text-align:center;font-size:13px;color:var(--muted)}
   const W=new Set(['xin-zhong-school','gloria-christian-school','rs-premier-surabaya','amadeus-enterprise']);
   document.getElementById('logos').innerHTML=L.map(([f,n])=>`<div class="logo${W.has(f)?' wide':''}"><img src="/jasa/logos/${f}.webp" alt="${n}" title="${n}" loading="lazy"></div>`).join('');
   document.getElementById('y').textContent=new Date().getFullYear();
-  /* BRIEF FORM: put the Google Form's share link here once it exists.
-     Until then the "Isi brief" buttons open WhatsApp with the brief questions prefilled. */
-  const BRIEF_URL="";
+  /* BRIEF FORM: Google Form "NeoMusicLab - Brief Pesanan Jasa" in Nat's account.
+     If BRIEF_URL is emptied, the "Isi brief" buttons fall back to WhatsApp with the brief questions prefilled. */
+  const BRIEF_URL="https://docs.google.com/forms/d/e/1FAIpQLSdU-aqXcWY1Gfi47jCYBvctBU_cuyRDjt1seeslbfe1HvGRTw/viewform";
   const WA_BRIEF="https://wa.me/6285711157515?text="+encodeURIComponent("Halo NeoMusicLab, saya ingin minta penawaran jasa aransemen & produksi musik.\n\nLayanan (aransemen / backing track / produksi lagu):\nJudul lagu + link referensi:\nFormasi (misalnya piano solo, duet, band, dll.):\nKeperluan (lomba, ujian, acara, rilis):\nDeadline:\nNama:\nEmail:");
   document.querySelectorAll('.js-brief').forEach(a=>{a.href=BRIEF_URL||WA_BRIEF});
 }
