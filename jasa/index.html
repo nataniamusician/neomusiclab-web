@@ -31,7 +31,8 @@ a{color:inherit}
 html{scroll-padding-top:84px}
 .site{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .hd{position:relative;display:flex;align-items:center;gap:28px;max-width:1180px;margin:0 auto;padding:0 24px;min-height:68px}
-.brand{font-weight:700;letter-spacing:-.01em;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:50%;flex:none}
 .nav{display:flex;gap:24px;flex:1}
 .nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current]{border-bottom-color:var(--accent)}
@@ -49,7 +50,8 @@ html{scroll-padding-top:84px}
 @media (max-width:860px){
 .hd{gap:8px;padding:0 16px;min-height:60px}
 .menu-btn{display:grid;order:3;margin:0 -10px 0 0}
-.brand{font-size:17px}
+.brand{font-size:17px;gap:8px}
+.brand img{width:30px;height:30px}
 .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px;box-shadow:0 12px 24px rgba(0,0,0,.06)}
 .nav.open{display:flex}
 .nav a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:16px}
@@ -146,7 +148,7 @@ footer{padding:20px;text-align:center;font-size:13px;color:var(--muted)}
 <header class="site">
   <div class="hd">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand" href="/">NeoMusicLab</a>
+    <a class="brand" href="/"><img src="/img/logo-mark.svg" width="34" height="34" alt="" aria-hidden="true">NeoMusicLab</a>
     <nav class="nav" id="nav" aria-label="Menu utama" data-aria-id="Menu utama" data-aria-en="Main menu">
       <a href="/" data-id="Kursus Teori Musik ABRSM" data-en="ABRSM Music Theory Course">Kursus Teori Musik ABRSM</a>
       <a href="/jasa/" aria-current="page" data-id="Jasa Aransemen" data-en="Arrangement Service">Jasa Aransemen</a>
