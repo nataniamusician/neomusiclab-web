@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="en" href="https://neomusiclab.com/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://neomusiclab.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NeoMusicLab">
@@ -122,11 +123,12 @@
   .tile .pic{height:230px;background:var(--tint);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:24px 24px 0}
   .tile .pic img{width:100%;max-width:300px;border-radius:14px 14px 0 0;box-shadow:0 10px 30px rgba(67,56,202,.16);object-fit:cover;object-position:top;height:100%}
   .tile .pic.paper{background:#f3f1ec}
-  .tile .pic.paper{align-items:flex-start}
-  .tile .pic.paper img{max-width:none;height:auto;border-radius:6px 6px 0 0;box-shadow:0 10px 30px rgba(29,29,31,.12)}
+  .tile .pic.paper{align-items:center;padding:24px}
+  .tile .pic.paper img{max-width:none;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(29,29,31,.12)}
   .tile .pic.logos{background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:12px 14px;padding:18px 16px}
   .tile .pic.logos img{box-shadow:none;border-radius:0;height:34px;width:calc(25% - 11px);object-fit:contain;max-width:none}
   .tile .pic.logos img.w{width:calc(33% - 10px)}
+  .tile .pic.logos img.b{height:43px}
   .tile .txt{padding:20px 22px 24px;display:grid;gap:6px}
   .tile .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
   .tile h2{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
@@ -151,7 +153,8 @@
   .logo-wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 18px;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
   .logo-wall img{width:calc(20% - 15px);height:52px;object-fit:contain}
   .logo-wall img.w{width:calc(25% - 14px)}
-  @media (max-width:560px){.logo-wall img{width:calc(25% - 14px);height:44px}.logo-wall img.w{width:calc(33% - 12px)}}
+  .logo-wall img.b{height:66px}
+  @media (max-width:560px){.logo-wall img{width:calc(25% - 14px);height:44px}.logo-wall img.w{width:calc(33% - 12px)}.logo-wall img.b{height:60px}}
   .feature .also{font-size:14px;color:var(--muted);margin-top:14px}
   .feature .also a{color:var(--accent);text-underline-offset:2px}
   .textlink{display:inline-flex;align-items:center;gap:6px;margin-top:24px;padding:11px 20px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);font-weight:600;font-size:16px;text-decoration:none;transition:background-color .15s ease,color .15s ease}
@@ -229,6 +232,12 @@
   .promo-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1;cursor:pointer}
   @media (max-width:560px){.promo-tab{right:16px;bottom:16px}.promo-card{right:16px;bottom:16px}}
   @media (prefers-reduced-motion:no-preference){.promo-card{animation:rise .35s ease both}.promo-tab{animation:nudge 2.4s ease 1s 2}@keyframes nudge{0%,100%{box-shadow:0 8px 24px rgba(220,38,38,.35),0 0 0 0 rgba(220,38,38,.45)}50%{box-shadow:0 8px 24px rgba(220,38,38,.35),0 0 0 12px rgba(220,38,38,0)}}}
+  .totop{position:fixed;right:20px;bottom:20px;z-index:29;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--accent);box-shadow:0 0 0 1.5px var(--accent),0 8px 24px rgba(29,29,31,.14);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,bottom .2s ease}
+  .totop.show{opacity:1;transform:none;pointer-events:auto}
+  .totop:hover{background:var(--accent);color:#fff}
+  .totop:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  body.promo-on .totop{bottom:84px}
+  @media (max-width:560px){.totop{right:16px;bottom:16px}body.promo-on .totop{bottom:76px}}
   footer{padding:20px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
   @media (prefers-reduced-motion:no-preference){
     .hero>*,.tiles>*{animation:rise .7s ease both}
@@ -273,7 +282,7 @@
         <span class="tag" data-id="Segera hadir · 2027" data-en="Coming 2027">Segera hadir · 2027</span>
         <h2 data-id="Kursus Teori Musik ABRSM" data-en="ABRSM Music Theory Course">Kursus Teori Musik ABRSM</h2>
         <p data-id="Video pelajaran singkat dan latihan soal untuk Grade 1–5." data-en="Short video lessons and practice exercises for Grades 1–5.">Video pelajaran singkat dan latihan soal untuk Grade 1–5.</p>
-        <span class="more" data-id="Lihat isinya ↓" data-en="See what's inside ↓">Lihat isinya ↓</span>
+        <span class="more" data-id="Lihat isinya" data-en="See what's inside">Lihat isinya</span>
       </div>
     </a>
     <a class="tile" href="#sheet">
@@ -281,19 +290,19 @@
       <div class="txt">
         <span class="tag" data-id="Tersedia sekarang" data-en="Available now">Tersedia sekarang</span>
         <h2 data-id="Partitur (sheet music)" data-en="Sheet music">Partitur (sheet music)</h2>
-        <p data-id="Aransemen yang rapi dan nyaman dimainkan, siap diunduh." data-en="Neat, comfortable-to-play arrangements, ready to download.">Aransemen yang rapi dan nyaman dimainkan, siap diunduh.</p>
-        <span class="more" data-id="Lihat koleksi partitur ↓" data-en="Browse the collection ↓">Lihat koleksi partitur ↓</span>
+        <p data-id="Aransemen yang rapi dan akurat, siap diunduh." data-en="Neat, accurate arrangements, ready to download.">Aransemen yang rapi dan akurat, siap diunduh.</p>
+        <span class="more" data-id="Lihat koleksi partitur" data-en="Browse the collection">Lihat koleksi partitur</span>
       </div>
     </a>
     <a class="tile" href="/jasa/">
       <div class="pic logos">
-        <img src="/jasa/logos/badak-lng.webp" alt="" loading="lazy"><img src="/jasa/logos/ukwms.webp" alt="" loading="lazy"><img class="w" src="/jasa/logos/xin-zhong-school.webp" alt="" loading="lazy"><img class="w" src="/jasa/logos/rs-premier-surabaya.webp" alt="" loading="lazy"><img src="/jasa/logos/zangrandi.webp" alt="" loading="lazy"><img class="w" src="/jasa/logos/gloria-christian-school.webp" alt="" loading="lazy"><img src="/jasa/logos/rkz-surabaya.webp" alt="" loading="lazy"><img class="w" src="/jasa/logos/amadeus-enterprise.webp" alt="" loading="lazy"><img src="/jasa/logos/paroki-kristus-raja.webp" alt="" loading="lazy"><img src="/jasa/logos/kb-tk-khairunnas.webp" alt="" loading="lazy"><img src="/jasa/logos/toko-makmur.webp" alt="" loading="lazy"><img src="/jasa/logos/gka-gloria-galaxy.webp" alt="" loading="lazy"><img src="/jasa/logos/paroki-mbk-probolinggo.webp" alt="" loading="lazy">
+        <img src="/jasa/logos/badak-lng.webp" alt="" loading="lazy"><img class="b" src="/jasa/logos/ukwms.webp" alt="" loading="lazy"><img class="w" src="/jasa/logos/xin-zhong-school.webp" alt="" loading="lazy"><img class="w" src="/jasa/logos/rs-premier-surabaya.webp" alt="" loading="lazy"><img src="/jasa/logos/zangrandi.webp" alt="" loading="lazy"><img class="w" src="/jasa/logos/gloria-christian-school.webp" alt="" loading="lazy"><img class="b" src="/jasa/logos/rkz-surabaya.webp" alt="" loading="lazy"><img class="w" src="/jasa/logos/amadeus-enterprise.webp" alt="" loading="lazy"><img src="/jasa/logos/paroki-kristus-raja.webp" alt="" loading="lazy"><img class="b" src="/jasa/logos/kb-tk-khairunnas.webp" alt="" loading="lazy"><img src="/jasa/logos/toko-makmur.webp" alt="" loading="lazy"><img src="/jasa/logos/gka-gloria-galaxy.webp" alt="" loading="lazy"><img class="b" src="/jasa/logos/paroki-mbk-probolinggo.webp" alt="" loading="lazy">
       </div>
       <div class="txt">
         <span class="tag" data-id="Buka untuk proyek baru" data-en="Open for new projects">Buka untuk proyek baru</span>
         <h2 data-id="Jasa Aransemen &amp; Produksi Musik" data-en="Arrangement &amp; Music Production">Jasa Aransemen &amp; Produksi Musik</h2>
-        <p data-id="Dibuat khusus untuk acara, paduan suara, atau lombamu. Bukan kursus." data-en="Made for your event, choir or competition. Not a course.">Dibuat khusus untuk acara, paduan suara, atau lombamu. Bukan kursus.</p>
-        <span class="more" data-id="Lihat layanan →" data-en="See the service →">Lihat layanan →</span>
+        <p data-id="Dibuat khusus untuk acara, paduan suara, atau lombamu." data-en="Made for your event, choir or competition.">Dibuat khusus untuk acara, paduan suara, atau lombamu.</p>
+        <span class="more" data-id="Lihat layanan" data-en="See the service">Lihat layanan</span>
       </div>
     </a>
   </div>
@@ -312,7 +321,7 @@
           <li data-id="Video singkat bersubtitle, belajar sesuai kecepatan sendiri, akses 180 hari per grade" data-en="Short subtitled videos you can watch at your own pace, with 180 days of access per grade">Video singkat bersubtitle, belajar sesuai kecepatan sendiri, akses 180 hari per grade</li>
         </ul>
         <p class="small" data-id="Untuk segala usia: murid piano, biola, vokal, dan alat musik lain yang mempersiapkan ujian ABRSM." data-en="For all ages: students of piano, violin, voice and other instruments preparing for ABRSM exams.">Untuk segala usia: murid piano, biola, vokal, dan alat musik lain yang mempersiapkan ujian ABRSM.</p>
-        <a class="textlink" href="#waitlist" data-id="Mau dikabari saat kursus dibuka? ↓" data-en="Want to hear when it opens? ↓">Mau dikabari saat kursus dibuka? ↓</a>
+        <a class="textlink" href="#waitlist" data-id="Mau dikabari saat kursus dibuka?" data-en="Want to hear when it opens?">Mau dikabari saat kursus dibuka?</a>
       </div>
       <div class="shots">
         <figure><img src="/img/course-question.webp" width="640" height="940" alt="Contoh soal latihan: menentukan jarak interval harmonis" loading="lazy"><figcaption data-id="Latihan soal dengan notasi" data-en="Exercises with real notation">Latihan soal dengan notasi</figcaption></figure>
@@ -326,8 +335,8 @@
       <div>
         <div class="eyebrow" data-id="Tersedia sekarang" data-en="Available now">Tersedia sekarang</div>
         <h2 id="sheet-h" data-id="Susah cari partitur yang enak dimainkan?" data-en="Struggling to find sheet music that's fun to play?">Susah cari partitur yang enak dimainkan?</h2>
-        <p class="lead" data-id="Partitur gratisan di internet sering terlalu sulit, terlalu disederhanakan, atau bunyinya beda dari lagu aslinya. Aransemen Natania Sanjaya ditulis rapi dan nyaman di tangan, jadi kamu bisa langsung fokus memainkan lagunya." data-en="Free sheet music online is often too hard, oversimplified, or doesn't sound like the original song. Natania Sanjaya's arrangements are neatly written and comfortable to play, so you can focus on the music.">Partitur gratisan di internet sering terlalu sulit, terlalu disederhanakan, atau bunyinya beda dari lagu aslinya. Aransemen Natania Sanjaya ditulis rapi dan nyaman di tangan, jadi kamu bisa langsung fokus memainkan lagunya.</p>
-        <a class="textlink" href="https://musescore.com/sheetmusic?text=Natania%20Sanjaya" target="_blank" rel="noopener" data-id="Lihat koleksi partitur →" data-en="Browse the collection →">Lihat koleksi partitur →</a>
+        <p class="lead" data-id="Partitur gratisan di internet sering terlalu sulit, terlalu disederhanakan, atau bunyinya beda dari lagu aslinya. Aransemen Natania Sanjaya ditulis rapi dan akurat, jadi kamu bisa langsung fokus memainkan lagunya." data-en="Free sheet music online is often too hard, oversimplified, or doesn't sound like the original song. Natania Sanjaya's arrangements are neatly written and accurate, so you can focus on the music.">Partitur gratisan di internet sering terlalu sulit, terlalu disederhanakan, atau bunyinya beda dari lagu aslinya. Aransemen Natania Sanjaya ditulis rapi dan akurat, jadi kamu bisa langsung fokus memainkan lagunya.</p>
+        <a class="textlink" href="https://musescore.com/sheetmusic?text=Natania%20Sanjaya" target="_blank" rel="noopener" data-id="Lihat koleksi partitur" data-en="Browse the collection">Lihat koleksi partitur</a>
         <p class="also"><span data-id="Juga tersedia di" data-en="Also available on">Juga tersedia di</span> <a href="https://www.sheetmusicdirect.com/Search.aspx?query=Natania+Sanjaya&amp;u=1" target="_blank" rel="noopener">Sheet Music Direct</a> <span data-id="dan" data-en="and">dan</span> <a href="https://www.sheetmusicplus.com/en/explore?q=Natania%20Sanjaya" target="_blank" rel="noopener">Sheet Music Plus</a>. <span data-id="Harga dan promo bisa berbeda di tiap toko." data-en="Prices and promotions may differ between stores.">Harga dan promo bisa berbeda di tiap toko.</span></p>
       </div>
       <div class="paper-shot"><img src="/img/sheet-sample.webp" width="1000" height="539" alt="Halaman pertama partitur It's Beginning To Look A Lot Like Christmas, aransemen Natania Sanjaya" loading="lazy"></div>
@@ -339,11 +348,11 @@
       <div>
         <div class="eyebrow" data-id="Buka untuk proyek baru" data-en="Open for new projects">Buka untuk proyek baru</div>
         <h2 id="jasa-h" data-id="Jasa Aransemen &amp; Produksi Musik" data-en="Arrangement &amp; Music Production Service">Jasa Aransemen &amp; Produksi Musik</h2>
-        <p class="lead" data-id="Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dibuat khusus untukmu, bukan kursus." data-en="Arrangements, backing tracks and song production made to fit your ensemble and occasion. Made just for you, not a course.">Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dibuat khusus untukmu, bukan kursus.</p>
-        <a class="textlink" href="/jasa/" data-id="Lihat layanan →" data-en="See the service →">Lihat layanan →</a>
+        <p class="lead" data-id="Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dibuat khusus untukmu." data-en="Arrangements, backing tracks and song production made to fit your ensemble and occasion. Made just for you.">Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dibuat khusus untukmu.</p>
+        <a class="textlink" href="/jasa/" data-id="Lihat layanan" data-en="See the service">Lihat layanan</a>
       </div>
       <div class="logo-wall" aria-label="Klien">
-        <img src="/jasa/logos/badak-lng.webp" alt="Badak LNG" loading="lazy"><img src="/jasa/logos/ukwms.webp" alt="Universitas Katolik Widya Mandala Surabaya" loading="lazy"><img class="w" src="/jasa/logos/xin-zhong-school.webp" alt="Xin Zhong School" loading="lazy"><img class="w" src="/jasa/logos/rs-premier-surabaya.webp" alt="RS Premier Surabaya" loading="lazy"><img src="/jasa/logos/zangrandi.webp" alt="Zangrandi Ice Cream" loading="lazy"><img class="w" src="/jasa/logos/gloria-christian-school.webp" alt="Gloria Christian School" loading="lazy"><img src="/jasa/logos/rkz-surabaya.webp" alt="RS Katolik St. Vincentius a Paulo Surabaya" loading="lazy"><img class="w" src="/jasa/logos/amadeus-enterprise.webp" alt="Amadeus Enterprise" loading="lazy"><img src="/jasa/logos/paroki-kristus-raja.webp" alt="Paroki Kristus Raja Surabaya" loading="lazy"><img src="/jasa/logos/kb-tk-khairunnas.webp" alt="Daycare KB TK Khairunnas" loading="lazy"><img src="/jasa/logos/toko-makmur.webp" alt="Toko Makmur" loading="lazy"><img src="/jasa/logos/gka-gloria-galaxy.webp" alt="GKA Gloria Galaxy" loading="lazy"><img src="/jasa/logos/paroki-mbk-probolinggo.webp" alt="Paroki Maria Bunda Karmel Probolinggo" loading="lazy">
+        <img src="/jasa/logos/badak-lng.webp" alt="Badak LNG" loading="lazy"><img class="b" src="/jasa/logos/ukwms.webp" alt="Universitas Katolik Widya Mandala Surabaya" loading="lazy"><img class="w" src="/jasa/logos/xin-zhong-school.webp" alt="Xin Zhong School" loading="lazy"><img class="w" src="/jasa/logos/rs-premier-surabaya.webp" alt="RS Premier Surabaya" loading="lazy"><img src="/jasa/logos/zangrandi.webp" alt="Zangrandi Ice Cream" loading="lazy"><img class="w" src="/jasa/logos/gloria-christian-school.webp" alt="Gloria Christian School" loading="lazy"><img class="b" src="/jasa/logos/rkz-surabaya.webp" alt="RS Katolik St. Vincentius a Paulo Surabaya" loading="lazy"><img class="w" src="/jasa/logos/amadeus-enterprise.webp" alt="Amadeus Enterprise" loading="lazy"><img src="/jasa/logos/paroki-kristus-raja.webp" alt="Paroki Kristus Raja Surabaya" loading="lazy"><img class="b" src="/jasa/logos/kb-tk-khairunnas.webp" alt="Daycare KB TK Khairunnas" loading="lazy"><img src="/jasa/logos/toko-makmur.webp" alt="Toko Makmur" loading="lazy"><img src="/jasa/logos/gka-gloria-galaxy.webp" alt="GKA Gloria Galaxy" loading="lazy"><img class="b" src="/jasa/logos/paroki-mbk-probolinggo.webp" alt="Paroki Maria Bunda Karmel Probolinggo" loading="lazy">
       </div>
     </div>
   </section>
@@ -425,6 +434,8 @@
   <button class="promo-tab" type="button" id="promo-tab" aria-expanded="false" aria-controls="promo-card" data-id="Diskon 20% untuk pendaftar awal" data-en="20% off for early sign-ups">Diskon 20% untuk pendaftar awal</button>
 </aside>
 
+<button class="totop" type="button" id="totop" aria-label="Kembali ke atas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
 <footer>© <span id="y"></span> NeoMusicLab</footer>
 
 <script>
@@ -463,6 +474,7 @@ var WAITLIST = {
     document.title=meta[l].title;
     descEl.setAttribute('content',meta[l].desc);
     canonEl.setAttribute('href',l==='en'?'https://neomusiclab.com/?lang=en':'https://neomusiclab.com/');
+    var tb=document.getElementById('totop');if(tb)tb.setAttribute('aria-label',l==='en'?'Back to top':'Kembali ke atas');
     try{localStorage.setItem('nml-lang',l)}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){
@@ -519,6 +531,11 @@ var WAITLIST = {
     setTimeout(function(){formEl.querySelector('input[name=name]').focus({preventScroll:true})},500);
   });
 
+  // Back-to-top button: appears once the visitor is well down the page.
+  var toTop=document.getElementById('totop');
+  function tt(){toTop.classList.toggle('show',window.scrollY>window.innerHeight*1.2);document.body.classList.toggle('promo-on',!promo.hidden)}
+  window.addEventListener('scroll',tt,{passive:true});tt();
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
   var form=document.getElementById('waitlist');
   var status=document.getElementById('status');
   var submit=form.querySelector('button.submit');
