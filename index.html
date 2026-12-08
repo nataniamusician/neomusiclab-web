@@ -150,8 +150,8 @@
   .textlink{display:inline-block;margin-top:22px;color:var(--accent);font-weight:600;font-size:16px;text-decoration:none}
   .textlink:hover{text-decoration:underline;text-underline-offset:3px}
   .about-in{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;max-width:860px}
-  .avatar{width:148px;height:148px;border-radius:50%;background:var(--tint);color:var(--accent);display:grid;place-items:center;font-size:44px;font-weight:600;letter-spacing:.02em}
-  @media (max-width:640px){.about-in{grid-template-columns:1fr;gap:24px}.avatar{width:112px;height:112px;font-size:34px}}
+  .avatar{width:180px;height:180px;border-radius:50%;object-fit:cover;background:var(--tint);box-shadow:0 0 0 6px #fff,0 14px 36px rgba(67,56,202,.18)}
+  @media (max-width:640px){.about-in{grid-template-columns:1fr;gap:24px}.avatar{width:140px;height:140px}}
   .join{padding:88px 24px;border-top:1px solid var(--line);background:var(--tint)}
   .join .box{max-width:640px;margin:0 auto}
   .join h2.big{font-size:clamp(28px,4vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.15;text-align:center}
@@ -343,7 +343,7 @@
 
   <section class="feature about" aria-labelledby="about-h">
     <div class="wrap about-in">
-      <div class="avatar" aria-hidden="true">NS</div>
+      <img class="avatar" src="/img/natania.webp" width="480" height="480" alt="Ilustrasi Natania Sanjaya" loading="lazy">
       <div>
         <div class="eyebrow" data-id="Tentang pengajar" data-en="About the teacher">Tentang pengajar</div>
         <h2 id="about-h">Natania Sanjaya, FLCM</h2>
