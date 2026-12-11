@@ -240,6 +240,21 @@
     .tiles>*:nth-child(3){animation-delay:.29s}
     @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   }
+
+  /* Tema NeoMusicLab: hijau botol, krem, koral (mengikuti video pelajaran) */
+  :root{--bg:#f6f1e7;--card:#fbf8f2;--tint:#e1e9db;--line:#e9e2d4;--coral:#d9603a;--shadow:0 1px 2px rgba(60,45,20,.04),0 10px 28px rgba(60,45,20,.07)}
+  h1,h2,h3{color:var(--accent)}
+  .site,.nav,.lang{background:var(--bg)}
+  .tile{border:0;box-shadow:var(--shadow)}
+  .tile:hover{box-shadow:0 2px 4px rgba(60,45,20,.05),0 18px 40px rgba(60,45,20,.1)}
+  .tile .pic{background:var(--tint)}
+  .tile .pic.logos,.tile .pic.paper{background:#efe8da;border-bottom:0}
+  .tile .tag,.eyebrow{display:inline-block;justify-self:start;background:var(--tint);color:var(--accent);padding:4px 12px;border-radius:999px;letter-spacing:.04em}
+  .feature.alt{background:transparent}
+  .logo-wall,.paper-shot{background:#efe8da;border:0}
+  .shots img{border:0;box-shadow:var(--shadow)}
+  ul.points li::before{background:var(--coral)}
+  form{border:0;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
