@@ -279,6 +279,8 @@
   .tile .txt p{margin-bottom:16px}
   .tile:hover .more{background:#fff;color:var(--accent)}
   /* Header hijau botol */
+  .brand img.wordmark{width:auto;height:36px;border-radius:0}
+  @media (max-width:860px){.brand img.wordmark{height:30px}}
   .nav{background:transparent}
   .site{background:var(--accent);border-bottom:0}
   .brand,.nav a,.menu-btn{color:#f4efe6}
@@ -298,7 +300,7 @@
 <header class="site">
   <div class="hd">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand" href="/"><img src="/img/logo-mark-gelap.svg" width="34" height="34" alt="" aria-hidden="true">NeoMusicLab</a>
+    <a class="brand" href="/"><img class="wordmark" src="/img/logo-horizontal-gelap.webp" width="153" height="36" alt="NeoMusicLab"></a>
     <nav class="nav" id="nav" aria-label="Menu utama">
       <a href="/#kursus" data-id="Kursus Teori Musik ABRSM" data-en="ABRSM Music Theory Course">Kursus Teori Musik ABRSM</a>
       <a href="/jasa/" data-id="Jasa Pembuatan Musik" data-en="Arrangement Service">Jasa Pembuatan Musik</a>
