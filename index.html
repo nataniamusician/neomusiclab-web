@@ -255,13 +255,28 @@
   .shots img{border:0;box-shadow:var(--shadow)}
   ul.points li::before{background:var(--coral)}
   form{border:0;box-shadow:var(--shadow)}
+
+  /* Header hijau botol */
+  .nav{background:transparent}
+  .site{background:var(--accent);border-bottom:0}
+  .brand,.nav a,.menu-btn{color:#f4efe6}
+  .nav a:hover,.nav a[aria-current]{border-bottom-color:#f07a52}
+  .nav a:focus-visible,.pill:focus-visible,.menu-btn:focus-visible,.lang button:focus-visible{outline-color:#f4efe6}
+  .lang{background:transparent;border-color:rgba(244,239,230,.35)}
+  .lang button{color:rgba(244,239,230,.75)}
+  .lang button[aria-pressed="true"]{background:#f4efe6;color:var(--accent)}
+  .hd-r .pill{background:#f4efe6;color:var(--accent);box-shadow:none;border:0}
+  .hd-r .pill:hover{background:#fff}
+  .hd-r .pill.ghost{background:transparent;color:#f4efe6;border:1.5px solid rgba(244,239,230,.6)}
+  .hd-r .pill.ghost:hover{background:rgba(244,239,230,.12);color:#f4efe6}
+  @media (max-width:860px){.nav{background:var(--accent);border-bottom:0}.nav a{border-bottom-color:rgba(244,239,230,.18)}.nav a:hover,.nav a[aria-current]{color:#fff;border-bottom-color:rgba(244,239,230,.18)}}
 </style>
 </head>
 <body>
 <header class="site">
   <div class="hd">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand" href="/"><img src="/img/logo-mark.svg" width="34" height="34" alt="" aria-hidden="true">NeoMusicLab</a>
+    <a class="brand" href="/"><img src="/img/logo-mark-gelap.svg" width="34" height="34" alt="" aria-hidden="true">NeoMusicLab</a>
     <nav class="nav" id="nav" aria-label="Menu utama">
       <a href="/#kursus" data-id="Kursus Teori Musik ABRSM" data-en="ABRSM Music Theory Course">Kursus Teori Musik ABRSM</a>
       <a href="/jasa/" data-id="Jasa Aransemen" data-en="Arrangement Service">Jasa Aransemen</a>
