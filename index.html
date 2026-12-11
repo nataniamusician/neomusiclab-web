@@ -279,6 +279,41 @@
   .tile .txt p{margin-bottom:16px}
   .tile:hover .more{background:#fff;color:var(--accent)}
   .foot-mark{height:14px;width:auto;vertical-align:-2px;margin-left:2px}
+  /* Hijau muda sage, bingkai iPad, logo klien berpetak */
+  :root{--tint:#e3e6d1;--sage:#d3d7b6}
+  .join{background:var(--sage)}
+  .tile,.tile .txt{background:var(--sage)}
+  .tile h2{color:var(--accent)}
+  .tile p{color:#454b40}
+  .tile .tag{background:#fff;color:var(--accent)}
+  .tile .more{background:var(--accent);color:#f4efe6;box-shadow:none}
+  .tile:hover .more{background:var(--accent-hover);color:#fff}
+  .shots img{border:10px solid #1d1f1c;border-radius:26px;box-shadow:0 18px 40px rgba(29,31,28,.18)}
+  .paper-shot{background:#1d1f1c;padding:12px;border-radius:28px;box-shadow:0 18px 40px rgba(29,31,28,.18)}
+  .paper-shot img{border-radius:14px;background:#fff}
+  .logo-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:var(--card);padding:24px;border-radius:22px}
+  .logo-wall img,.logo-wall img.w,.logo-wall img.b{width:100%;height:76px;background:#fff;border:1px solid #ebe5d8;border-radius:12px;padding:12px;object-fit:contain;box-sizing:border-box}
+  .logo-wall img:nth-last-child(2):nth-child(4n+1){grid-column:2}
+  @media (max-width:560px){.logo-wall{gap:8px;padding:14px}.logo-wall img,.logo-wall img.w,.logo-wall img.b{height:60px;padding:8px}}
+  .tile .pic.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-content:center;padding:12px}
+  .tile .pic.logos img,.tile .pic.logos img.w,.tile .pic.logos img.b{width:100%;height:42px;background:#fff;border:1px solid #ebe5d8;border-radius:8px;padding:5px;object-fit:contain;box-sizing:border-box}
+  .tile .pic.logos img:nth-last-child(2):nth-child(4n+1){grid-column:2}
+  /* Tiruan mockup: tombol isi, ikon not, bio */
+  .logo-wall .wall-h{grid-column:1/-1;font-weight:600;font-size:16px;color:var(--ink);margin:0 0 4px}
+  .logo-wall img:nth-last-child(2):nth-child(4n+1){grid-column:auto}
+  .logo-wall img:nth-last-child(2):nth-child(4n+2){grid-column:2}
+  .textlink{background:var(--accent);color:#f4efe6;box-shadow:none}
+  .textlink:hover{background:var(--accent-hover);color:#fff}
+  ul.points li{padding-left:26px}
+  ul.points li::before{content:"\266A";width:auto;height:auto;border-radius:0;background:none;color:#c98a3a;font-size:18px;line-height:1;top:.15em}
+  ul.points li:nth-child(n+3)::before{content:"\266B"}
+  .avatar-wrap{position:relative;width:max-content}
+  .avatar{box-shadow:0 0 0 6px var(--card),0 0 0 8px #c9a24e,0 14px 36px rgba(29,31,28,.16)}
+  .medal{position:absolute;right:-6px;bottom:-14px;width:54px;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+  @media (max-width:640px){.medal{width:44px}}
+  .ig{background:#fff;border:1px solid #e6dfd0;border-radius:12px;padding:8px 14px;font-size:15px;color:var(--ink);gap:8px}
+  .ig img{width:20px;height:20px}
+  .ig:hover{text-decoration:none;border-color:var(--accent)}
   /* Header hijau botol */
   .brand img.wordmark{width:auto;height:36px;border-radius:0}
   @media (max-width:860px){.brand img.wordmark{height:30px}}
@@ -397,7 +432,7 @@
         <p class="lead" data-id="Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dibuat khusus untukmu." data-en="Arrangements, backing tracks and song production made to fit your ensemble and occasion. Made just for you.">Aransemen, backing track, dan produksi lagu sesuai formasi dan keperluanmu. Dibuat khusus untukmu.</p>
         <a class="textlink" href="/jasa/" data-id="Lihat layanan" data-en="See the service">Lihat layanan</a>
       </div>
-      <div class="logo-wall" aria-label="Klien">
+      <div class="logo-wall" aria-label="Klien"><p class="wall-h" data-id="Dipercaya oleh berbagai institusi:" data-en="Trusted by institutions:">Dipercaya oleh berbagai institusi:</p>
         <img src="/jasa/logos/badak-lng.webp" alt="Badak LNG" loading="lazy"><img class="b" src="/jasa/logos/ukwms.webp" alt="Universitas Katolik Widya Mandala Surabaya" loading="lazy"><img class="w" src="/jasa/logos/xin-zhong-school.webp" alt="Xin Zhong School" loading="lazy"><img class="w" src="/jasa/logos/rs-premier-surabaya.webp" alt="RS Premier Surabaya" loading="lazy"><img class="w" src="/jasa/logos/mayapada-hospital.webp" alt="Mayapada Hospital" loading="lazy"><img src="/jasa/logos/zangrandi.webp" alt="Zangrandi Ice Cream" loading="lazy"><img class="w" src="/jasa/logos/gloria-christian-school.webp" alt="Gloria Christian School" loading="lazy"><img class="b" src="/jasa/logos/rkz-surabaya.webp" alt="RS Katolik St. Vincentius a Paulo Surabaya" loading="lazy"><img class="w" src="/jasa/logos/amadeus-enterprise.webp" alt="Amadeus Enterprise" loading="lazy"><img src="/jasa/logos/paroki-kristus-raja.webp" alt="Paroki Kristus Raja Surabaya" loading="lazy"><img class="b" src="/jasa/logos/kb-tk-khairunnas.webp" alt="Daycare KB TK Khairunnas" loading="lazy"><img src="/jasa/logos/toko-makmur.webp" alt="Toko Makmur" loading="lazy"><img src="/jasa/logos/gka-gloria-galaxy.webp" alt="GKA Gloria Galaxy" loading="lazy"><img class="b" src="/jasa/logos/paroki-mbk-probolinggo.webp" alt="Paroki Maria Bunda Karmel Probolinggo" loading="lazy">
       </div>
     </div>
@@ -405,7 +440,7 @@
 
   <section class="feature about" aria-labelledby="about-h">
     <div class="wrap about-in">
-      <img class="avatar" src="/img/natania.webp" width="480" height="480" alt="Ilustrasi Natania Sanjaya" loading="lazy">
+      <div class="avatar-wrap"><img class="avatar" src="/img/natania.webp" width="480" height="480" alt="Ilustrasi Natania Sanjaya" loading="lazy"><svg class="medal" viewBox="0 0 64 80" aria-hidden="true"><path d="M20 44 12 78l14-8 6 10 4-30Z" fill="#004303"/><path d="M44 44l8 34-14-8-6 10-4-30Z" fill="#0b5a0f"/><circle cx="32" cy="30" r="26" fill="#c9a24e"/><circle cx="32" cy="30" r="21" fill="#e2c27a" stroke="#b08a3a" stroke-width="1.5"/><text x="32" y="34.5" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#5a4313">FLCM</text></svg></div>
       <div>
         <div class="eyebrow" data-id="Tentang pengajar" data-en="About the teacher">Tentang pengajar</div>
         <h2 id="about-h">Natania Sanjaya, FLCM</h2>

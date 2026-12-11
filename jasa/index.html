@@ -170,6 +170,13 @@ footer{padding:20px;text-align:center;font-size:13px;color:var(--muted)}
   .hd-r .pill.ghost{background:transparent;color:#f4efe6;border:1.5px solid rgba(244,239,230,.6)}
   .hd-r .pill.ghost:hover{background:rgba(244,239,230,.12);color:#f4efe6}
   @media (max-width:860px){.nav{background:var(--accent);border-bottom:0}.nav a{border-bottom-color:rgba(244,239,230,.18)}.nav a:hover,.nav a[aria-current]{color:#fff;border-bottom-color:rgba(244,239,230,.18)}}
+/* Hijau muda sage dan logo klien berpetak */
+:root{--tint:#e3e6d1}
+.logos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;max-width:1080px}
+.logo,.logo.big{height:88px;background:#fff;border:1px solid #ebe5d8;border-radius:12px;padding:12px}
+.logo img,.logo.wide img,.logo.big img{max-height:100%;max-width:100%}
+.logo.wide img{max-height:44px}
+@media (max-width:860px){.logos{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.logo,.logo.big{height:64px;padding:8px}.logo:nth-last-child(2):nth-child(4n+1){grid-column:2}}
 </style>
 </head>
 <body>
