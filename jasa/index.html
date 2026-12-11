@@ -328,9 +328,9 @@ footer{padding:20px;text-align:center;font-size:13px;color:var(--muted)}
 
 <script>
 {
-  const L=[["badak-lng","Badak LNG"],["ukwms","Universitas Katolik Widya Mandala Surabaya"],["xin-zhong-school","Xin Zhong School"],["rs-premier-surabaya","RS Premier Surabaya"],["zangrandi","Zangrandi Ice Cream"],["gloria-christian-school","Gloria Christian School"],["rkz-surabaya","RS Katolik St. Vincentius a Paulo Surabaya"],["amadeus-enterprise","Amadeus Enterprise"],["paroki-kristus-raja","Paroki Kristus Raja Surabaya"],["kb-tk-khairunnas","Daycare KB TK Khairunnas"],["toko-makmur","Toko Makmur"],["gka-gloria-galaxy","GKA Gloria Galaxy"],["paroki-mbk-probolinggo","Paroki Maria Bunda Karmel Probolinggo"]];
+  const L=[["badak-lng","Badak LNG"],["ukwms","Universitas Katolik Widya Mandala Surabaya"],["xin-zhong-school","Xin Zhong School"],["rs-premier-surabaya","RS Premier Surabaya"],["mayapada-hospital","Mayapada Hospital"],["zangrandi","Zangrandi Ice Cream"],["gloria-christian-school","Gloria Christian School"],["rkz-surabaya","RS Katolik St. Vincentius a Paulo Surabaya"],["amadeus-enterprise","Amadeus Enterprise"],["paroki-kristus-raja","Paroki Kristus Raja Surabaya"],["kb-tk-khairunnas","Daycare KB TK Khairunnas"],["toko-makmur","Toko Makmur"],["gka-gloria-galaxy","GKA Gloria Galaxy"],["paroki-mbk-probolinggo","Paroki Maria Bunda Karmel Probolinggo"]];
   const B=new Set(['kb-tk-khairunnas']);
-  const W=new Set(['xin-zhong-school','gloria-christian-school','rs-premier-surabaya','amadeus-enterprise']);
+  const W=new Set(['mayapada-hospital','xin-zhong-school','gloria-christian-school','rs-premier-surabaya','amadeus-enterprise']);
   document.getElementById('logos').innerHTML=L.map(([f,n])=>`<div class="logo${W.has(f)?' wide':''}${B.has(f)?' big':''}"><img src="/jasa/logos/${f}.webp" alt="${n}" title="${n}" loading="lazy"></div>`).join('');
   document.getElementById('y').textContent=new Date().getFullYear();
   /* BRIEF FORM: Google Form "NeoMusicLab - Brief Pesanan Jasa" in Nat's account.
